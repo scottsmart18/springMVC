@@ -11,10 +11,12 @@ public class HelloController implements Controller {
     public ModelAndView handleRequest(HttpServletRequest request, HttpServletResponse response) throws Exception {
         //ModelAndView 模型和视图
             ModelAndView mv = new ModelAndView();
+            //业务代码，调用Service,Dao等。。。
+        String result= "HelloSpringMVC!";
         //封装对象，放在ModelAndView中。Model
-            mv.addObject("msg","HelloSpringMVC!");
+            mv.addObject("msg",result);
         //封装要跳转的视图，放在ModelAndView中
-            mv.setViewName("hello"); //: /WEB-INF/jsp/hello.jsp
+            mv.setViewName("test"); //: /WEB-INF/jsp/hello.jsp
             return mv;
     }
 }
