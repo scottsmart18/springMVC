@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script type="text/javascript">
+
+            // 1.编写一个javascipt对象
+            var user = {
+                name: "张三",
+                age: 30,
+                gender: "男"
+            };
+            // 2.将javascript对象转换为json字符串
+            var jsonStr = JSON.stringify(user);
+            console.log(jsonStr);
+            console.log("=========================");
+            // 3.将json字符串转换为javascript对象
+            var jsonObj = JSON.parse(jsonStr);
+            console.log(jsonObj);
+
+    </script>
+</head>
+<body>
+
+</body>
+</html>

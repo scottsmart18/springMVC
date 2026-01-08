@@ -12,7 +12,7 @@ public class HelloController implements Controller {
         //ModelAndView 模型和视图
             ModelAndView mv = new ModelAndView();
             //业务代码，调用Service,Dao等。。。
-        String result= "HelloSpringMVC!";
+        String result= "HelloSpringMVC!-hi";
         //封装对象，放在ModelAndView中。Model
             mv.addObject("msg",result);
         //封装要跳转的视图，放在ModelAndView中
