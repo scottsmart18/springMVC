@@ -1,10 +1,12 @@
 package com.davidniu.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.davidniu.pojo.User;
+import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 public class AjaxController {
@@ -20,5 +22,14 @@ public class AjaxController {
         } else {
             response.getWriter().print("false");
         }
+    }
+    @RequestMapping("/a2")
+    public List<User> a2() {
+        System.out.println("a2 invoked...");
+        List<User> userList = new ArrayList<User>();
+        userList.add(new User("牛力", 18, "男"));
+        userList.add(new User("张三", 28, "女"));
+        userList.add(new User("李四", 38, "男"));
+        return userList;
     }
 }
