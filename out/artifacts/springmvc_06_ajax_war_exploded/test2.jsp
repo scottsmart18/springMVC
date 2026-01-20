@@ -14,7 +14,7 @@
         $(function(){
         $("#btn").click(function(){
                 console.log("按钮被点击了");
-$.post("${pageContext.request.contextPath}/a2",function (data){
+        $.post("${pageContext.request.contextPath}/a2",function (data){
                 console.log(data);
                 var html = "";
                 //遍历返回的用户列表数据，构建表格行

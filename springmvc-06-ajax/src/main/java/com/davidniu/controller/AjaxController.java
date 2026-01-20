@@ -32,4 +32,25 @@ public class AjaxController {
         userList.add(new User("李四", 38, "男"));
         return userList;
     }
+
+    @RequestMapping("/a3")
+    public String a3(String name,String pwd) {
+        System.out.println("a3 invoked...");
+        String msg = "";
+        if(name != null) {
+            if ("admin".equals(name)) {
+                msg = "ok";
+            } else {
+                msg = "用户名错误！";
+            }
+        }
+        if(pwd != null) {
+            if ("123456".equals(pwd)) {
+                msg = "ok";
+            } else {
+                msg = "密码错误！";
+            }
+        }
+        return msg;
+    }
 }
