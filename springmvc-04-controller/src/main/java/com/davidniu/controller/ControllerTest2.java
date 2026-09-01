@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class ControllerTest2 {
-    @RequestMapping("/t1")
+    @RequestMapping("/t2")
     public String test1(Model model) {
 
         model.addAttribute("msg", "--ControllerTest2 --");

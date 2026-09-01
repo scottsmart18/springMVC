@@ -11,7 +11,7 @@
     <title>Title</title>
 </head>
 <body>
-<form action="/e/t1" method="get">
+<form action="/e/t1" method="post">
     姓名：<input type="text" name="name"/><br/>
 
     <input type="submit" value="提交"/>

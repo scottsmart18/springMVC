@@ -11,6 +11,7 @@
     <title>Title</title>
 </head>
 <body>
+<h1>Home Page  首页</h1>
 <span>${username}</span>
 <a href="${pageContext.request.contextPath}/user/logout">注销</a>
 </body>

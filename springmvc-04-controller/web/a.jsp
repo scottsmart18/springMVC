@@ -12,7 +12,6 @@
 </head>
 <body>
 <form action="/add/1/3" method="post">
-
     <input type="submit" value="提交"/>
 </form>
 </body>

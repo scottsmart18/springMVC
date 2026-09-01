@@ -13,6 +13,11 @@ import java.net.URLEncoder;
 
 @RestController
 public class FileController {
+    // 上传文件保存目录：项目内目录，不会被 IDEA Clean / mvn clean 删除（在 out、target 之外）
+    // 如需迁移位置，只改这里即可
+    private static final String UPLOAD_DIR =
+            "E:/code/test/davidniu-source-code/spring-mvc/springmvc-08-file/web/WEB-INF/statics/images";
+
     //@RequestParam("file") 将name=file控件得到的文件封装成CommonsMultipartFile对象
     //批量上传CommonsMultipartFile则为数组即可
     @RequestMapping("/upload")
@@ -25,12 +30,12 @@ public class FileController {
             return "redirect:/index.jsp";
         }
         System.out.println("上传文件名 : "+uploadFileName);
-        //上传路径保存设置
-        String path = request.getServletContext().getRealPath("/upload");
+        //上传路径保存设置（改为项目内目录，避免被 Clean 删除）
+        String path = UPLOAD_DIR;
         //如果路径不存在，创建一个
         File realPath = new File(path);
         if (!realPath.exists()){
-            realPath.mkdir();
+            realPath.mkdirs();
         }
         System.out.println("上传文件保存地址："+realPath);
         InputStream is = file.getInputStream(); //文件输入流
@@ -52,11 +57,11 @@ public class FileController {
      */
     @RequestMapping("/upload2")
     public String fileUpload2(@RequestParam("file") CommonsMultipartFile file, HttpServletRequest request) throws IOException {
-        //上传路径保存设置
-        String path = request.getServletContext().getRealPath("/upload");
+        //上传路径保存设置（改为项目内目录，避免被 Clean 删除）
+        String path = UPLOAD_DIR;
         File realPath = new File(path);
         if (!realPath.exists()){
-            realPath.mkdir();
+            realPath.mkdirs();
         }
         //上传文件地址
         System.out.println("上传文件保存地址："+realPath);
@@ -67,8 +72,8 @@ public class FileController {
 
     @RequestMapping(value="/download")
     public String downloads(HttpServletResponse response , HttpServletRequest request) throws Exception{
-        //要下载的图片地址
-        String path = request.getServletContext().getRealPath("/upload");
+        //要下载的图片地址（与上传目录一致）
+        String path = UPLOAD_DIR;
         String fileName = "1.jpg";
         //1、设置response 响应头
         response.reset(); //设置页面不缓存,清空buffer
@@ -93,4 +98,3 @@ public class FileController {
         return null;
     }
 }
-

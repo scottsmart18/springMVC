@@ -79,6 +79,7 @@ public class UserController {
 //            str = mapper.writeValueAsString(date);
             //str= JsonUtils.toJson(new Date(),"yyyy-MM-dd HH:mm:ss");
             str= JsonUtils.toJson(new Date());
+            //str= "写一段话 测试一下";
 
         } catch (Exception e) {
             e.printStackTrace();
